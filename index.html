@@ -1,16 +1,19 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>DELTA BYPASSER // PRO</title>
+  <title>Delta Bypass — Bypass any link in one click</title>
   <style>
     :root {
-      --bg: #05070d;
-      --card: rgba(13, 18, 30, 0.78);
-      --border: rgba(56, 189, 248, 0.22);
-      --cyan: #38bdf8;
-      --indigo: #818cf8;
+      --bg: #09090b;
+      --card: #121215;
+      --surface: #18181b;
+      --surface-hover: #222226;
+      --border: #27272a;
+      --text: #fafafa;
+      --muted: #a1a1aa;
+      --dim: #71717a;
       --green: #4ade80;
       --yellow: #facc15;
       --red: #f87171;
@@ -18,589 +21,968 @@
 
     * {
       box-sizing: border-box;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
       -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      margin: 0;
-      min-height: 100vh;
       background-color: var(--bg);
-      color: #f1f5f9;
+      color: var(--text);
+      min-height: 100vh;
       display: flex;
-      justify-content: center;
+      flex-direction: column;
       align-items: center;
-      padding: 16px;
-      overflow-x: hidden;
-      position: relative;
+      padding-bottom: 40px;
     }
 
-    /* Animated Cyber Grid */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image: 
-        linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
-      background-size: 28px 28px;
-      z-index: -2;
-      mask-image: radial-gradient(circle at center, black 45%, transparent 95%);
-    }
-
-    /* Floating Neon Orbs */
-    .orb {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(75px);
-      z-index: -1;
-      opacity: 0.45;
-      animation: floatOrb 9s ease-in-out infinite alternate;
-    }
-    .orb-1 {
-      width: 240px; height: 240px;
-      background: #0284c7;
-      top: -40px; left: -50px;
-    }
-    .orb-2 {
-      width: 260px; height: 260px;
-      background: #4f46e5;
-      bottom: -60px; right: -50px;
-      animation-delay: -4.5s;
-    }
-
-    @keyframes floatOrb {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 30px) scale(1.15); }
-    }
-
-    /* Main Glass Card */
-    .card {
+    /* Top Navbar */
+    .navbar {
       width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      animation: cardEnter 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-      position: relative;
+      max-width: 480px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(39, 39, 42, 0.6);
+      position: sticky;
+      top: 0;
+      background: rgba(9, 9, 11, 0.85);
+      backdrop-filter: blur(12px);
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.2px;
+    }
+
+    .avatar-box {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.15);
       overflow: hidden;
     }
 
-    /* Top Neon Accent Line */
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: linear-gradient(90deg, transparent, var(--cyan), var(--indigo), transparent);
+    .menu-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+    .menu-btn:active { transform: scale(0.94); background: var(--surface-hover); }
+
+    /* Container */
+    .container {
+      width: 100%;
+      max-width: 480px;
+      padding: 0 16px;
     }
 
-    @keyframes cardEnter {
-      from { opacity: 0; transform: translateY(22px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 26px 8px 20px;
+      animation: fadeUp 0.45s ease;
     }
 
-    /* Header & Status Badge */
-    .top-bar {
+    .hero h1 {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.6px;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    /* Status Pill Banner */
+    .promo-banner {
+      background: linear-gradient(90deg, #111827, #1e1b4b, #111827);
+      border: 1px solid #2e2a5b;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      animation: fadeUp 0.5s ease;
+    }
+
+    .promo-left {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      animation: pulse 1.6s infinite;
+      flex-shrink: 0;
+    }
+
+    .promo-tag {
+      background: #fafafa;
+      color: #09090b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 14px;
+      animation: fadeUp 0.55s ease;
+    }
+
+    /* Segmented Tabs */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 4px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 9px 6px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--surface-hover);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+
+    /* Input Header Row */
+    .label-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 10px;
     }
 
-    .badge {
+    .label-row span {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #e4e4e7;
+    }
+
+    .history-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #d4d4d8;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(74, 222, 128, 0.1);
-      border: 1px solid rgba(74, 222, 128, 0.25);
-      color: var(--green);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
-      border-radius: 999px;
+      gap: 5px;
+      cursor: pointer;
+      transition: background 0.15s;
     }
+    .history-btn:active { background: var(--surface-hover); }
 
-    .dot {
-      width: 7px; height: 7px;
-      background: var(--green);
-      border-radius: 50%;
-      box-shadow: 0 0 8px var(--green);
-      animation: pulseDot 1.6s infinite;
-    }
-
-    @keyframes pulseDot {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.75); }
-    }
-
-    h2 {
-      margin: 0 0 6px;
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      background: linear-gradient(135deg, #ffffff 30%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    p.sub {
-      margin: 0 0 18px;
-      font-size: 13px;
-      color: #94a3b8;
-      line-height: 1.45;
-    }
-
-    /* Input Group */
-    .input-wrap {
+    /* Input Box with Embedded Paste */
+    .input-box {
       display: flex;
       align-items: center;
-      background: rgba(6, 9, 17, 0.85);
-      border: 1px solid #263147;
-      border-radius: 12px;
-      padding: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 5px 6px 5px 12px;
       margin-bottom: 14px;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      transition: border-color 0.2s;
     }
 
-    .input-wrap:focus-within {
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
-    }
+    .input-box:focus-within { border-color: #52525b; }
 
-    input[type="url"] {
+    .input-box input {
       flex: 1;
       background: transparent;
       border: none;
-      color: #fff;
-      padding: 10px 10px;
+      color: var(--text);
       font-size: 13.5px;
       outline: none;
       min-width: 0;
     }
 
-    .btn-icon {
-      background: transparent;
-      color: #64748b;
-      border: none;
-      padding: 8px;
-      font-size: 14px;
-      cursor: pointer;
-      display: none;
-    }
+    .input-box input::placeholder { color: var(--dim); }
 
-    .btn-paste {
-      background: #1e293b;
-      color: #e2e8f0;
-      border: 1px solid #334155;
-      border-radius: 9px;
-      padding: 9px 13px;
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: 0.15s;
-    }
-    .btn-paste:active { transform: scale(0.94); }
-
-    /* Toggle Option */
-    .opt {
-      display: flex;
+    .paste-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: #e4e4e7;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 8px;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      background: rgba(15, 23, 42, 0.6);
-      border: 1px solid rgba(51, 65, 85, 0.5);
-      padding: 10px 12px;
-      border-radius: 12px;
-      margin-bottom: 16px;
-      font-size: 12.5px;
-      color: #cbd5e1;
+      gap: 5px;
       cursor: pointer;
-      user-select: none;
+      transition: transform 0.1s, background 0.15s;
     }
+    .paste-btn:active { transform: scale(0.95); background: var(--surface-hover); }
 
-    .opt input[type="checkbox"] {
-      width: 17px; height: 17px;
-      accent-color: var(--cyan);
-      cursor: pointer;
-    }
-
-    /* Main CTA Button with Shimmer */
-    .btn-main {
+    textarea.bulk-area {
       width: 100%;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(135deg, #0284c7, #4f46e5);
-      color: #fff;
-      border: none;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 15px;
-      font-weight: 800;
-      letter-spacing: 0.3px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(2, 132, 199, 0.35);
-      transition: transform 0.15s, box-shadow 0.2s;
-    }
-
-    .btn-main::after {
-      content: "";
-      position: absolute;
-      top: 0; left: -100%;
-      width: 60%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
-      transform: skewX(-20deg);
-      animation: shimmer 3s infinite;
-    }
-
-    @keyframes shimmer {
-      0% { left: -100%; }
-      45%, 100% { left: 160%; }
-    }
-
-    .btn-main:active:not(:disabled) { transform: scale(0.97); }
-    .btn-main:disabled {
-      background: #1e293b;
-      color: #64748b;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-    .btn-main:disabled::after { display: none; }
-
-    /* Result & Progress Box */
-    .box {
-      margin-top: 16px;
-      background: rgba(6, 9, 17, 0.9);
-      border: 1px solid #263147;
-      border-radius: 14px;
-      padding: 14px;
-      display: none;
-      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .status {
+      min-height: 96px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      color: var(--text);
       font-size: 13px;
-      color: var(--yellow);
+      outline: none;
+      resize: vertical;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    textarea.bulk-area:focus { border-color: #52525b; }
+
+    /* White Primary CTA Button */
+    .cta-btn {
+      width: 100%;
+      background: #ffffff;
+      color: #09090b;
+      border: none;
+      border-radius: 11px;
+      padding: 13px 16px;
+      font-size: 14.5px;
       font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
-      gap: 8px;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, opacity 0.2s;
+    }
+    .cta-btn:active:not(:disabled) { transform: scale(0.98); }
+    .cta-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .card-footer-note {
+      text-align: center;
+      font-size: 12px;
+      color: var(--dim);
+      margin-top: 12px;
+    }
+    .card-footer-note span {
+      text-decoration: underline;
+      color: var(--muted);
+      cursor: pointer;
     }
 
-    /* Animated Progress Bar */
-    .progress-wrap {
+    /* Result Output Area */
+    .result-panel {
+      margin-top: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      display: none;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .status-line {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--yellow);
+      margin-bottom: 8px;
+    }
+
+    .bar-track {
       width: 100%;
-      height: 6px;
-      background: #1e293b;
+      height: 5px;
+      background: var(--surface);
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 10px;
+      margin-bottom: 8px;
       display: none;
     }
 
-    .progress-bar {
+    .bar-fill {
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, var(--cyan), var(--green));
-      box-shadow: 0 0 10px var(--cyan);
+      background: #fafafa;
       transition: width 0.35s ease;
     }
 
-    .result-text {
-      margin-top: 10px;
-      word-break: break-all;
-      font-family: 'Courier New', monospace;
-      font-size: 12.5px;
-      color: var(--green);
-      background: #0d1322;
-      border: 1px dashed rgba(74, 222, 128, 0.35);
+    .res-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
       padding: 10px;
-      border-radius: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--green);
+      word-break: break-all;
       margin-bottom: 10px;
       display: none;
     }
 
-    .btn-action {
-      width: 100%;
-      background: linear-gradient(135deg, #16a34a, #15803d);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 12px;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
+    .res-actions {
       display: none;
-      box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+      gap: 8px;
     }
-    .btn-action:active { transform: scale(0.97); }
 
-    /* Recent History */
-    .history {
-      margin-top: 16px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(51, 65, 85, 0.45);
-      display: none;
+    .btn-sec {
+      flex: 1;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
     }
-    .history-title {
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: #64748b;
+    .btn-sec.primary-green {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #fff;
+    }
+
+    /* Info Cards (HOW IT WORKS & NEED IT IN YOUR APP) */
+    .section-title {
+      font-size: 11.5px;
       font-weight: 700;
-      margin-bottom: 8px;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
     }
-    .hist-item {
+
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #d4d4d8;
+    }
+
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-desc {
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* API / Config Panel */
+    .config-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(15, 23, 42, 0.55);
-      padding: 8px 10px;
-      border-radius: 8px;
-      font-size: 12px;
-      font-family: monospace;
-      color: #cbd5e1;
-      margin-bottom: 6px;
-      gap: 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 10px;
     }
-    .hist-item span {
+    .config-row small { display: block; color: var(--dim); font-size: 11.5px; margin-top: 2px; }
+
+    /* Switch */
+    .switch {
+      position: relative;
+      width: 42px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      inset: 0;
+      background: var(--surface-hover);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .slider::before {
+      content: "";
+      position: absolute;
+      width: 18px; height: 18px;
+      left: 2px; top: 2px;
+      background: var(--muted);
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: #fafafa; }
+    .switch input:checked + .slider::before { transform: translateX(18px); background: #09090b; }
+
+    /* Modal / Drawer */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      border-radius: 20px 20px 0 0;
+      padding: 18px 16px 28px;
+      max-height: 75vh;
+      overflow-y: auto;
+      animation: slideUp 0.25s ease;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .hist-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .hist-card code {
+      font-size: 12px;
+      color: var(--green);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
-    .hist-copy {
-      background: #1e293b;
-      color: var(--cyan);
-      border: none;
-      border-radius: 6px;
-      padding: 4px 8px;
-      font-size: 11px;
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #fafafa;
+      color: #09090b;
+      font-size: 12.5px;
       font-weight: 700;
-      cursor: pointer;
-      flex-shrink: 0;
+      padding: 9px 16px;
+      border-radius: 999px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 60;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hidden { display: none !important; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
     }
   </style>
 </head>
 <body>
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
 
-  <div class="card">
-    <div class="top-bar">
-      <div class="badge"><span class="dot"></span> BYPASSER ONLINE</div>
-      <span style="font-size: 11px; color: #64748b; font-weight: 600;">CHROME EDITION</span>
-    </div>
-
-    <h2>⚡ Delta Key Bypasser</h2>
-    <p class="sub">Tempel link Linkvertise / Lootlabs dari checkpoint Platoboost buat tembus otomatis.</p>
-
-    <div class="input-wrap">
-      <input id="urlInput" type="url" placeholder="https://linkvertise.com/..." oninput="toggleClear()" />
-      <button id="clearBtn" class="btn-icon" onclick="clearInput()">✕</button>
-      <button class="btn-paste" onclick="pasteLink()">PASTE</button>
-    </div>
-
-    <label class="opt">
-      <span>🛡️ Safe Timer 14s (Anti-Detect Platoboost)</span>
-      <input id="safeDelay" type="checkbox" checked />
-    </label>
-
-    <button id="goBtn" class="btn-main" onclick="startBypass()">BYPASS SEKARANG</button>
-
-    <div id="resultBox" class="box">
-      <div id="statusText" class="status">Memproses...</div>
-      <div id="progressWrap" class="progress-wrap">
-        <div id="progressBar" class="progress-bar"></div>
+  <!-- Top Navbar -->
+  <nav class="navbar">
+    <div class="brand">
+      <div class="avatar-box">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+          <rect x="5" y="4" width="14" height="14" rx="3" fill="#fde68a"/>
+          <path d="M5 7C5 5.34315 6.34315 4 8 4H16C17.6569 4 19 5.34315 19 7V9H5V7Z" fill="#78350f"/>
+          <circle cx="9.5" cy="12" r="1.3" fill="#18181b"/>
+          <circle cx="14.5" cy="12" r="1.3" fill="#18181b"/>
+          <path d="M9.5 15.2C10.5 16 13.5 16 14.5 15.2" stroke="#18181b" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
       </div>
-      <div id="outputArea" class="result-text"></div>
-      <button id="actionBtn" class="btn-action"></button>
+      <span>Delta Bypass</span>
+    </div>
+    <button class="menu-btn" onclick="openHistory()" aria-label="Menu">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+  </nav>
+
+  <div class="container">
+    <!-- Hero -->
+    <div class="hero">
+      <h1>Bypass any link in one click</h1>
+      <p>Linkvertise, Rekonise, Lootlabs, Platoboost and more — free, fast, no sign-up.</p>
     </div>
 
-    <div id="historyBox" class="history">
-      <div class="history-title">Terakhir Berhasil</div>
-      <div id="historyList"></div>
+    <!-- Status Banner -->
+    <div class="promo-banner">
+      <div class="promo-left">
+        <span class="pulse-dot"></span>
+        <span>Platoboost Anti-Detect Ready</span>
+      </div>
+      <span class="promo-tag" id="timerBadge" onclick="toggleTimerQuick()">14s Safe: ON</span>
+    </div>
+
+    <!-- Main Bypasser Card -->
+    <div class="card">
+      <!-- Segmented Tabs -->
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-single" onclick="switchTab('single')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+          </svg>
+          Single
+        </button>
+        <button class="tab-btn" id="tab-bulk" onclick="switchTab('bulk')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Bulk Bypass
+        </button>
+        <button class="tab-btn" id="tab-api" onclick="switchTab('api')">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+          </svg>
+          API Key
+        </button>
+      </div>
+
+      <!-- TAB 1: SINGLE BYPASS -->
+      <div id="view-single">
+        <div class="label-row">
+          <span>Enter URL to bypass</span>
+          <button class="history-btn" onclick="openHistory()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+            </svg>
+            History
+          </button>
+        </div>
+
+        <div class="input-box">
+          <input id="singleInput" type="url" placeholder="Paste Your URL Here" />
+          <button class="paste-btn" onclick="pasteSingle()">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+            </svg>
+            Paste
+          </button>
+        </div>
+
+        <button id="singleBtn" class="cta-btn" onclick="runSingleBypass()">
+          Bypass now &rarr;
+        </button>
+
+        <div class="card-footer-note">
+          Protected by <span onclick="switchTab('api')">Anti-Detect Safe Timer</span>
+        </div>
+
+        <!-- Result Box -->
+        <div id="resultPanel" class="result-panel">
+          <div id="statusLine" class="status-line">Resolving link...</div>
+          <div id="barTrack" class="bar-track"><div id="barFill" class="bar-fill"></div></div>
+          <div id="resBox" class="res-box"></div>
+          <div id="resActions" class="res-actions"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BULK BYPASS -->
+      <div id="view-bulk" class="hidden">
+        <div class="label-row">
+          <span>Paste multiple URLs (1 per line)</span>
+          <button class="history-btn" onclick="document.getElementById('bulkInput').value=''">Clear</button>
+        </div>
+        <textarea id="bulkInput" class="bulk-area" placeholder="https://linkvertise.com/...&#10;https://loot-link.com/..."></textarea>
+        <button id="bulkBtn" class="cta-btn" onclick="runBulkBypass()">Bypass all links &rarr;</button>
+        <div id="bulkResult" class="result-panel"></div>
+      </div>
+
+      <!-- TAB 3: API & SAFE CONFIG -->
+      <div id="view-api" class="hidden">
+        <div class="config-row">
+          <div>
+            <strong style="font-size:13.5px;">14s Anti-Detect Timer</strong>
+            <small>Wajib aktif buat checkpoint Delta / Platoboost</small>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="safeToggle" checked onchange="syncTimerBadge()" />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="config-row">
+          <div style="min-width:0; padding-right:8px;">
+            <strong style="font-size:13.5px;">Multi-Proxy Endpoint</strong>
+            <small style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">https://api.bypass.vip/bypass?url=</small>
+          </div>
+          <button class="paste-btn" onclick="copyText('https://api.bypass.vip/bypass?url=')">Copy</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: HOW IT WORKS -->
+    <div class="card">
+      <div class="section-title">HOW IT WORKS</div>
+      <div class="steps">
+        <div class="step-item">
+          <span class="step-num">1</span>
+          <span>Paste the locked link into the box.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">2</span>
+          <span>Wait for the anti-detect timer check.</span>
+        </div>
+        <div class="step-item">
+          <span class="step-num">3</span>
+          <span>Get the destination or key instantly.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: NEED IT IN YOUR APP? -->
+    <div class="card">
+      <div class="section-title">NEED IT IN YOUR APP?</div>
+      <p class="app-desc">
+        Use built-in multi-proxy resolver for bulk bypassing, zero ads and instant Platoboost key extraction.
+      </p>
+      <div class="btn-row">
+        <button class="btn-sec" onclick="switchTab('api')">Free API</button>
+        <button class="btn-sec" onclick="toggleTimerQuick()">Toggle Safe Timer</button>
+      </div>
     </div>
   </div>
 
+  <!-- History Bottom Sheet -->
+  <div id="historyModal" class="modal-bg" onclick="if(event.target===this)closeHistory()">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <strong style="font-size:15px;">Bypass History</strong>
+        <div style="display:flex;gap:8px;">
+          <button class="history-btn" onclick="clearHistory()">Clear All</button>
+          <button class="history-btn" onclick="closeHistory()">✕</button>
+        </div>
+      </div>
+      <div id="historyContainer"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
   <script>
-    const urlInput = document.getElementById('urlInput');
-    const clearBtn = document.getElementById('clearBtn');
-
-    function toggleClear() {
-      clearBtn.style.display = urlInput.value.length > 0 ? 'block' : 'none';
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
     }
 
-    function clearInput() {
-      urlInput.value = '';
-      toggleClear();
-      urlInput.focus();
+    function copyText(txt) {
+      navigator.clipboard?.writeText(txt).catch(() => {});
+      showToast('Copied to clipboard!');
     }
 
-    async function pasteLink() {
+    function switchTab(name) {
+      ['single', 'bulk', 'api'].forEach(t => {
+        document.getElementById('tab-' + t).classList.toggle('active', t === name);
+        document.getElementById('view-' + t).classList.toggle('hidden', t !== name);
+      });
+    }
+
+    function syncTimerBadge() {
+      const on = document.getElementById('safeToggle').checked;
+      const badge = document.getElementById('timerBadge');
+      badge.textContent = on ? '14s Safe: ON' : '14s Safe: OFF';
+      badge.style.background = on ? '#fafafa' : '#27272a';
+      badge.style.color = on ? '#09090b' : '#a1a1aa';
+    }
+
+    function toggleTimerQuick() {
+      const cb = document.getElementById('safeToggle');
+      cb.checked = !cb.checked;
+      syncTimerBadge();
+      showToast(cb.checked ? 'Safe Timer 14s ON' : 'Safe Timer OFF (Instant)');
+    }
+
+    async function pasteSingle() {
       try {
-        const text = await navigator.clipboard.readText();
-        urlInput.value = text.trim();
-        toggleClear();
+        const txt = await navigator.clipboard.readText();
+        document.getElementById('singleInput').value = txt.trim();
+        showToast('URL Pasted!');
       } catch (e) {
-        alert('Tekan tahan di kotak input lalu pilih Tempel.');
+        showToast('Tekan tahan kotak input lalu Tempel');
       }
     }
 
-    function saveHistory(val) {
-      try {
-        let list = JSON.parse(localStorage.getItem('delta_hist') || '[]');
-        list = [val, ...list.filter(item => item !== val)].slice(0, 2);
-        localStorage.setItem('delta_hist', JSON.stringify(list));
-        renderHistory();
-      } catch (e) {}
-    }
-
-    function renderHistory() {
-      try {
-        const list = JSON.parse(localStorage.getItem('delta_hist') || '[]');
-        const box = document.getElementById('historyBox');
-        const container = document.getElementById('historyList');
-        if (!list.length) return;
-        box.style.display = 'block';
-        container.innerHTML = list.map(item => `
-          <div class="hist-item">
-            <span>${item}</span>
-            <button class="hist-copy" onclick="copyText('${item.replace(/'/g, "\\'")}', this)">Salin</button>
-          </div>
-        `).join('');
-      } catch (e) {}
-    }
-
-    function copyText(txt, btn) {
-      navigator.clipboard?.writeText(txt).catch(() => {});
-      const old = btn.textContent;
-      btn.textContent = '✓';
-      setTimeout(() => btn.textContent = old, 1200);
-    }
-
-    async function fetchWithFallback(targetUrl) {
-      const apiPrimary = `https://api.bypass.vip/bypass?url=${encodeURIComponent(targetUrl)}`;
-      const apiSecondary = `https://bypass.pm/bypass2?url=${encodeURIComponent(targetUrl)}`;
-
+    async function resolveUrl(targetUrl) {
+      const p1 = `https://api.bypass.vip/bypass?url=${encodeURIComponent(targetUrl)}`;
+      const p2 = `https://bypass.pm/bypass2?url=${encodeURIComponent(targetUrl)}`;
       const routes = [
-        apiPrimary,
-        `https://corsproxy.io/?${encodeURIComponent(apiPrimary)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(apiPrimary)}`,
-        `https://corsproxy.io/?${encodeURIComponent(apiSecondary)}`
+        p1,
+        `https://corsproxy.io/?${encodeURIComponent(p1)}`,
+        `https://api.allorigins.win/raw?url=${encodeURIComponent(p1)}`,
+        `https://corsproxy.io/?${encodeURIComponent(p2)}`
       ];
 
       for (const endpoint of routes) {
         try {
-          const controller = new AbortController();
-          const timer = setTimeout(() => controller.abort(), 12000);
-          const res = await fetch(endpoint, { signal: controller.signal });
-          clearTimeout(timer);
-
+          const ctrl = new AbortController();
+          const id = setTimeout(() => ctrl.abort(), 12000);
+          const res = await fetch(endpoint, { signal: ctrl.signal });
+          clearTimeout(id);
           const data = await res.json();
           const out = data.result || data.destination || data.key;
           if (out) return out;
-        } catch (e) {
-          continue;
-        }
+        } catch (e) { continue; }
       }
-      throw new Error('Server resolver lagi sibuk atau tipe link belum didukung.');
+      throw new Error('Server sibuk atau link belum didukung.');
     }
 
-    async function startBypass() {
-      const rawUrl = urlInput.value.trim();
-      if (!rawUrl.startsWith('http')) return alert('Masukin link yang bener dulu bro!');
-
-      const useDelay = document.getElementById('safeDelay').checked;
-      const goBtn = document.getElementById('goBtn');
-      const box = document.getElementById('resultBox');
-      const status = document.getElementById('statusText');
-      const output = document.getElementById('outputArea');
-      const actionBtn = document.getElementById('actionBtn');
-      const progWrap = document.getElementById('progressWrap');
-      const progBar = document.getElementById('progressBar');
-
-      goBtn.disabled = true;
-      box.style.display = 'block';
-      output.style.display = 'none';
-      actionBtn.style.display = 'none';
-      progWrap.style.display = 'block';
-      progBar.style.width = '25%';
-      status.style.color = '#38bdf8';
-      status.textContent = '🚀 Menembus server iklan...';
-
-      let targetResult = '';
+    function saveHistory(val) {
       try {
-        targetResult = await fetchWithFallback(rawUrl);
+        let list = JSON.parse(localStorage.getItem('delta_hist_v2') || '[]');
+        list = [val, ...list.filter(x => x !== val)].slice(0, 10);
+        localStorage.setItem('delta_hist_v2', JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function openHistory() {
+      const box = document.getElementById('historyContainer');
+      const list = JSON.parse(localStorage.getItem('delta_hist_v2') || '[]');
+      if (!list.length) {
+        box.innerHTML = '<p style="color:#71717a;font-size:13px;text-align:center;padding:20px 0;">Belum ada riwayat bypass.</p>';
+      } else {
+        box.innerHTML = list.map(item => `
+          <div class="hist-card">
+            <code>${item}</code>
+            <button class="paste-btn" onclick="copyText('${item.replace(/'/g, "\\'")}')">Copy</button>
+          </div>
+        `).join('');
+      }
+      document.getElementById('historyModal').style.display = 'flex';
+    }
+
+    function closeHistory() {
+      document.getElementById('historyModal').style.display = 'none';
+    }
+
+    function clearHistory() {
+      localStorage.removeItem('delta_hist_v2');
+      openHistory();
+      showToast('History cleared');
+    }
+
+    async function runSingleBypass() {
+      const url = document.getElementById('singleInput').value.trim();
+      if (!url.startsWith('http')) return showToast('Masukkan link yang valid dulu!');
+
+      const btn = document.getElementById('singleBtn');
+      const panel = document.getElementById('resultPanel');
+      const status = document.getElementById('statusLine');
+      const track = document.getElementById('barTrack');
+      const fill = document.getElementById('barFill');
+      const resBox = document.getElementById('resBox');
+      const actions = document.getElementById('resActions');
+      const useDelay = document.getElementById('safeToggle').checked;
+
+      btn.disabled = true;
+      btn.textContent = 'Bypassing...';
+      panel.style.display = 'block';
+      track.style.display = 'block';
+      fill.style.width = '20%';
+      resBox.style.display = 'none';
+      actions.style.display = 'none';
+      status.style.color = '#facc15';
+      status.textContent = 'Bypassing link...';
+
+      let result = '';
+      try {
+        result = await resolveUrl(url);
       } catch (err) {
-        progWrap.style.display = 'none';
+        track.style.display = 'none';
         status.style.color = '#f87171';
-        status.textContent = '❌ Gagal: ' + err.message;
-        goBtn.disabled = false;
+        status.textContent = 'Failed: ' + err.message;
+        btn.disabled = false;
+        btn.innerHTML = 'Bypass now &rarr;';
         return;
       }
 
-      const isLink = targetResult.startsWith('http');
+      const isLink = result.startsWith('http');
 
       if (isLink && useDelay) {
         const total = 14;
-        let sisa = total;
-        status.style.color = '#facc15';
-        const timer = setInterval(() => {
-          const pct = Math.min(100, Math.round(((total - sisa) / total) * 100));
-          progBar.style.width = pct + '%';
-          status.textContent = `⏳ Anti-Detect Timer: ${sisa} detik...`;
-          sisa--;
-          if (sisa < 0) {
-            clearInterval(timer);
-            tampilkanHasil(targetResult, isLink);
+        let left = total;
+        const iv = setInterval(() => {
+          const pct = Math.min(100, Math.round(((total - left) / total) * 100));
+          fill.style.width = pct + '%';
+          status.textContent = `Anti-detect check: ${left}s remaining...`;
+          left--;
+          if (left < 0) {
+            clearInterval(iv);
+            finishSingle(result, isLink);
           }
         }, 1000);
       } else {
-        progBar.style.width = '100%';
-        tampilkanHasil(targetResult, isLink);
+        fill.style.width = '100%';
+        finishSingle(result, isLink);
       }
     }
 
-    function tampilkanHasil(res, isLink) {
-      const status = document.getElementById('statusText');
-      const output = document.getElementById('outputArea');
-      const actionBtn = document.getElementById('actionBtn');
-      const goBtn = document.getElementById('goBtn');
-      const progWrap = document.getElementById('progressWrap');
+    function finishSingle(result, isLink) {
+      const btn = document.getElementById('singleBtn');
+      const status = document.getElementById('statusLine');
+      const track = document.getElementById('barTrack');
+      const resBox = document.getElementById('resBox');
+      const actions = document.getElementById('resActions');
 
-      setTimeout(() => { progWrap.style.display = 'none'; }, 350);
-      saveHistory(res);
+      setTimeout(() => track.style.display = 'none', 300);
+      saveHistory(result);
 
       status.style.color = '#4ade80';
-      status.textContent = isLink ? '✅ Link Tujuan Siap Dibuka!' : '✅ Key Berhasil Didapat!';
-      output.style.display = 'block';
-      output.textContent = res;
+      status.textContent = isLink ? 'Destination ready!' : 'Key extracted!';
+      resBox.style.display = 'block';
+      resBox.textContent = result;
 
-      actionBtn.style.display = 'block';
+      actions.style.display = 'flex';
       if (isLink) {
-        actionBtn.textContent = 'LANJUT KE PLATOBOOST ↗';
-        actionBtn.onclick = () => window.location.href = res;
+        actions.innerHTML = `
+          <button class="btn-sec" onclick="copyText('${result.replace(/'/g, "\\'")}')">Copy URL</button>
+          <button class="btn-sec primary-green" onclick="window.location.href='${result.replace(/'/g, "\\'")}'">Open Link &rarr;</button>
+        `;
       } else {
-        navigator.clipboard?.writeText(res).catch(() => {});
-        actionBtn.textContent = 'COPY KEY';
-        actionBtn.onclick = () => {
-          navigator.clipboard.writeText(res);
-          actionBtn.textContent = 'KEY TERSALIN ✓';
-        };
+        copyText(result);
+        actions.innerHTML = `
+          <button class="btn-sec primary-green" onclick="copyText('${result.replace(/'/g, "\\'")}')">Copy Key</button>
+        `;
       }
-      goBtn.disabled = false;
+
+      btn.disabled = false;
+      btn.innerHTML = 'Bypass now &rarr;';
     }
 
-    renderHistory();
+    async function runBulkBypass() {
+      const lines = document.getElementById('bulkInput').value
+        .split('\n').map(l => l.trim()).filter(l => l.startsWith('http'));
+      if (!lines.length) return showToast('Masukkan minimal 1 URL valid!');
+
+      const btn = document.getElementById('bulkBtn');
+      const out = document.getElementById('bulkResult');
+      btn.disabled = true;
+      btn.textContent = `Processing ${lines.length} links...`;
+      out.style.display = 'block';
+      out.innerHTML = '<div class="status-line">Running bulk bypass...</div>';
+
+      let html = '';
+      for (let i = 0; i < lines.length; i++) {
+        try {
+          const r = await resolveUrl(lines[i]);
+          saveHistory(r);
+          html += `<div class="hist-card"><code>${r}</code><button class="paste-btn" onclick="copyText('${r.replace(/'/g, "\\'")}')">Copy</button></div>`;
+        } catch (e) {
+          html += `<div class="hist-card"><code style="color:#f87171;">Failed: ${lines[i]}</code></div>`;
+        }
+        out.innerHTML = html;
+      }
+
+      btn.disabled = false;
+      btn.innerHTML = 'Bypass all links &rarr;';
+      showToast('Bulk bypass selesai!');
+    }
   </script>
 </body>
 </html>
