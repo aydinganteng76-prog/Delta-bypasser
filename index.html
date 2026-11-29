@@ -39,7 +39,6 @@
       padding-bottom: 40px;
     }
 
-    /* Top Navbar */
     .navbar {
       width: 100%;
       max-width: 480px;
@@ -91,14 +90,12 @@
     }
     .menu-btn:active { transform: scale(0.94); background: var(--surface-hover); }
 
-    /* Container */
     .container {
       width: 100%;
       max-width: 480px;
       padding: 0 16px;
     }
 
-    /* Hero Section */
     .hero {
       text-align: center;
       padding: 26px 8px 20px;
@@ -121,7 +118,6 @@
       margin: 0 auto;
     }
 
-    /* Discord Bot Promo Banner */
     .promo-banner {
       background: linear-gradient(90deg, #111827, #1e1b4b, #111827);
       border: 1px solid #312e81;
@@ -167,7 +163,6 @@
     }
     .promo-tag:active { transform: scale(0.95); background: var(--discord-hover); }
 
-    /* Main Card */
     .card {
       background: var(--card);
       border: 1px solid var(--border);
@@ -177,7 +172,6 @@
       animation: fadeUp 0.55s ease;
     }
 
-    /* Segmented Tabs */
     .tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -216,7 +210,6 @@
       color: #818cf8;
     }
 
-    /* Input Header Row */
     .label-row {
       display: flex;
       justify-content: space-between;
@@ -246,7 +239,6 @@
     }
     .history-btn:active { background: var(--surface-hover); }
 
-    /* Input Box with Embedded Paste */
     .input-box {
       display: flex;
       align-items: center;
@@ -304,7 +296,6 @@
     }
     textarea.bulk-area:focus { border-color: #52525b; }
 
-    /* White Primary CTA Button */
     .cta-btn {
       width: 100%;
       background: #ffffff;
@@ -336,7 +327,6 @@
       cursor: pointer;
     }
 
-    /* Result Output Area */
     .result-panel {
       margin-top: 14px;
       background: var(--bg);
@@ -397,7 +387,6 @@
       color: #fff;
     }
 
-    /* Info Cards */
     .section-title {
       font-size: 11.5px;
       font-weight: 700;
@@ -449,7 +438,6 @@
       gap: 10px;
     }
 
-    /* Modal / Drawer */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -496,7 +484,6 @@
       white-space: nowrap;
     }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -534,7 +521,6 @@
 </head>
 <body>
 
-  <!-- Top Navbar -->
   <nav class="navbar">
     <div class="brand">
       <div class="avatar-box">
@@ -558,13 +544,11 @@
   </nav>
 
   <div class="container">
-    <!-- Hero -->
     <div class="hero">
       <h1>Bypass any link in one click</h1>
       <p>Linkvertise, Rekonise, Lootlabs, Platoboost and more — free, instant, no sign-up.</p>
     </div>
 
-    <!-- Discord Bot Promo Banner -->
     <div class="promo-banner">
       <div class="promo-left">
         <span class="pulse-dot"></span>
@@ -573,9 +557,7 @@
       <button class="promo-tag" onclick="openDiscord()">Open Discord &rarr;</button>
     </div>
 
-    <!-- Main Bypasser Card -->
     <div class="card">
-      <!-- Segmented Tabs -->
       <div class="tabs">
         <button class="tab-btn active" id="tab-single" onclick="switchTab('single')">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -600,7 +582,6 @@
         </button>
       </div>
 
-      <!-- TAB 1: SINGLE BYPASS -->
       <div id="view-single">
         <div class="label-row">
           <span>Enter URL to bypass</span>
@@ -631,7 +612,6 @@
           Instant mode active &bull; <span onclick="openDiscord()">Open Discord Bot</span>
         </div>
 
-        <!-- Result Box -->
         <div id="resultPanel" class="result-panel">
           <div id="statusLine" class="status-line">Resolving link...</div>
           <div id="resBox" class="res-box"></div>
@@ -639,7 +619,6 @@
         </div>
       </div>
 
-      <!-- TAB 2: BULK BYPASS -->
       <div id="view-bulk" class="hidden">
         <div class="label-row">
           <span>Paste multiple URLs (1 per line)</span>
@@ -651,7 +630,6 @@
       </div>
     </div>
 
-    <!-- Card 2: HOW IT WORKS -->
     <div class="card">
       <div class="section-title">HOW IT WORKS</div>
       <div class="steps">
@@ -670,7 +648,6 @@
       </div>
     </div>
 
-    <!-- Card 3: DISCORD BOT PROMO -->
     <div class="card">
       <div class="section-title">NEED IT IN YOUR DISCORD?</div>
       <p class="app-desc">
@@ -683,7 +660,6 @@
     </div>
   </div>
 
-  <!-- History Bottom Sheet -->
   <div id="historyModal" class="modal-bg" onclick="if(event.target===this)closeHistory()">
     <div class="modal-sheet">
       <div class="modal-head">
@@ -735,28 +711,49 @@
       }
     }
 
+    function isValidResult(out) {
+      if (!out || typeof out !== 'string') return false;
+      const s = out.trim();
+      if (s.includes(' ') || /shut\s*down|leecher|bypass\.vip\/discord|error|failed/i.test(s)) return false;
+      return s.startsWith('http://') || s.startsWith('https://') || s.length >= 12;
+    }
+
     async function resolveUrl(targetUrl) {
-      const p1 = `https://api.bypass.vip/bypass?url=${encodeURIComponent(targetUrl)}`;
-      const p2 = `https://bypass.pm/bypass2?url=${encodeURIComponent(targetUrl)}`;
-      const routes = [
-        p1,
-        `https://corsproxy.io/?${encodeURIComponent(p1)}`,
-        `https://api.allorigins.win/raw?url=${encodeURIComponent(p1)}`,
-        `https://corsproxy.io/?${encodeURIComponent(p2)}`
+      try {
+        const u = new URL(targetUrl);
+        const rParam = u.searchParams.get('r');
+        if (rParam) {
+          const decoded = atob(rParam).trim();
+          if (decoded.startsWith('http')) return decoded;
+        }
+      } catch (e) {}
+
+      const enc = encodeURIComponent(targetUrl);
+      const rawApis = [
+        `https://bypass.pm/bypass2?url=${enc}`,
+        `https://ethos-api.vercel.app/api/free/bypass?url=${enc}`,
+        `https://api.solar-x.top/free/bypass?url=${enc}`,
+        `https://dlr-api.woozym.workers.dev/api/free/bypass?url=${enc}`
       ];
+
+      const routes = [];
+      for (const api of rawApis) {
+        routes.push(api);
+        routes.push(`https://corsproxy.io/?${encodeURIComponent(api)}`);
+      }
 
       for (const endpoint of routes) {
         try {
           const ctrl = new AbortController();
-          const id = setTimeout(() => ctrl.abort(), 12000);
+          const id = setTimeout(() => ctrl.abort(), 10000);
           const res = await fetch(endpoint, { signal: ctrl.signal });
           clearTimeout(id);
           const data = await res.json();
-          const out = data.result || data.destination || data.key;
-          if (out) return out;
+          const out = data.result || data.destination || data.key || data.url;
+          if (isValidResult(out)) return out.trim();
         } catch (e) { continue; }
       }
-      throw new Error('Server sibuk atau link belum didukung.');
+      throw new Error('Server sibuk atau tipe link belum didukung.');
     }
 
     function saveHistory(val) {
