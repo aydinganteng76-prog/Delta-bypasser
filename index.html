@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Delta Bypass — Bypass any link in one click</title>
+  <title>Delta Bypass — Instant Key & Link Bypasser</title>
   <style>
     :root {
       --bg: #09090b;
@@ -17,6 +17,8 @@
       --green: #4ade80;
       --yellow: #facc15;
       --red: #f87171;
+      --discord: #5865F2;
+      --discord-hover: #4752C4;
     }
 
     * {
@@ -119,10 +121,10 @@
       margin: 0 auto;
     }
 
-    /* Status Pill Banner */
+    /* Discord Bot Promo Banner */
     .promo-banner {
       background: linear-gradient(90deg, #111827, #1e1b4b, #111827);
-      border: 1px solid #2e2a5b;
+      border: 1px solid #312e81;
       border-radius: 12px;
       padding: 10px 14px;
       margin-bottom: 16px;
@@ -152,15 +154,18 @@
     }
 
     .promo-tag {
-      background: #fafafa;
-      color: #09090b;
+      background: var(--discord);
+      color: #ffffff;
       font-size: 11px;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
+      border: none;
+      transition: background 0.15s, transform 0.1s;
     }
+    .promo-tag:active { transform: scale(0.95); background: var(--discord-hover); }
 
     /* Main Card */
     .card {
@@ -204,6 +209,11 @@
       background: var(--surface-hover);
       color: var(--text);
       box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    }
+
+    .tab-btn.discord-tab:active {
+      background: rgba(88, 101, 242, 0.2);
+      color: #818cf8;
     }
 
     /* Input Header Row */
@@ -344,23 +354,6 @@
       margin-bottom: 8px;
     }
 
-    .bar-track {
-      width: 100%;
-      height: 5px;
-      background: var(--surface);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 8px;
-      display: none;
-    }
-
-    .bar-fill {
-      height: 100%;
-      width: 0%;
-      background: #fafafa;
-      transition: width 0.35s ease;
-    }
-
     .res-box {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -390,14 +383,21 @@
       font-weight: 600;
       cursor: pointer;
       text-align: center;
+      transition: background 0.15s;
     }
+    .btn-sec:active { background: var(--surface-hover); }
     .btn-sec.primary-green {
       background: #16a34a;
       border-color: #15803d;
       color: #fff;
     }
+    .btn-sec.discord-solid {
+      background: var(--discord);
+      border-color: var(--discord);
+      color: #fff;
+    }
 
-    /* Info Cards (HOW IT WORKS & NEED IT IN YOUR APP) */
+    /* Info Cards */
     .section-title {
       font-size: 11.5px;
       font-weight: 700;
@@ -448,48 +448,6 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
     }
-
-    /* API / Config Panel */
-    .config-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      padding: 12px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-    }
-    .config-row small { display: block; color: var(--dim); font-size: 11.5px; margin-top: 2px; }
-
-    /* Switch */
-    .switch {
-      position: relative;
-      width: 42px;
-      height: 24px;
-      flex-shrink: 0;
-    }
-    .switch input { opacity: 0; width: 0; height: 0; }
-    .slider {
-      position: absolute;
-      inset: 0;
-      background: var(--surface-hover);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .slider::before {
-      content: "";
-      position: absolute;
-      width: 18px; height: 18px;
-      left: 2px; top: 2px;
-      background: var(--muted);
-      border-radius: 50%;
-      transition: 0.2s;
-    }
-    .switch input:checked + .slider { background: #fafafa; }
-    .switch input:checked + .slider::before { transform: translateX(18px); background: #09090b; }
 
     /* Modal / Drawer */
     .modal-bg {
@@ -590,7 +548,7 @@
       </div>
       <span>Delta Bypass</span>
     </div>
-    <button class="menu-btn" onclick="openHistory()" aria-label="Menu">
+    <button class="menu-btn" onclick="openHistory()" aria-label="History">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
         <line x1="4" y1="7" x2="20" y2="7"></line>
         <line x1="4" y1="12" x2="20" y2="12"></line>
@@ -603,16 +561,16 @@
     <!-- Hero -->
     <div class="hero">
       <h1>Bypass any link in one click</h1>
-      <p>Linkvertise, Rekonise, Lootlabs, Platoboost and more — free, fast, no sign-up.</p>
+      <p>Linkvertise, Rekonise, Lootlabs, Platoboost and more — free, instant, no sign-up.</p>
     </div>
 
-    <!-- Status Banner -->
+    <!-- Discord Bot Promo Banner -->
     <div class="promo-banner">
       <div class="promo-left">
         <span class="pulse-dot"></span>
-        <span>Platoboost Anti-Detect Ready</span>
+        <span>Discord Bot Available for Delta Key</span>
       </div>
-      <span class="promo-tag" id="timerBadge" onclick="toggleTimerQuick()">14s Safe: ON</span>
+      <button class="promo-tag" onclick="openDiscord()">Open Discord &rarr;</button>
     </div>
 
     <!-- Main Bypasser Card -->
@@ -634,11 +592,11 @@
           </svg>
           Bulk Bypass
         </button>
-        <button class="tab-btn" id="tab-api" onclick="switchTab('api')">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/>
+        <button class="tab-btn discord-tab" onclick="openDiscord()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.061 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
           </svg>
-          API Key
+          Discord Bot ↗
         </button>
       </div>
 
@@ -670,13 +628,12 @@
         </button>
 
         <div class="card-footer-note">
-          Protected by <span onclick="switchTab('api')">Anti-Detect Safe Timer</span>
+          Instant mode active &bull; <span onclick="openDiscord()">Open Discord Bot</span>
         </div>
 
         <!-- Result Box -->
         <div id="resultPanel" class="result-panel">
           <div id="statusLine" class="status-line">Resolving link...</div>
-          <div id="barTrack" class="bar-track"><div id="barFill" class="bar-fill"></div></div>
           <div id="resBox" class="res-box"></div>
           <div id="resActions" class="res-actions"></div>
         </div>
@@ -692,28 +649,6 @@
         <button id="bulkBtn" class="cta-btn" onclick="runBulkBypass()">Bypass all links &rarr;</button>
         <div id="bulkResult" class="result-panel"></div>
       </div>
-
-      <!-- TAB 3: API & SAFE CONFIG -->
-      <div id="view-api" class="hidden">
-        <div class="config-row">
-          <div>
-            <strong style="font-size:13.5px;">14s Anti-Detect Timer</strong>
-            <small>Wajib aktif buat checkpoint Delta / Platoboost</small>
-          </div>
-          <label class="switch">
-            <input type="checkbox" id="safeToggle" checked onchange="syncTimerBadge()" />
-            <span class="slider"></span>
-          </label>
-        </div>
-
-        <div class="config-row">
-          <div style="min-width:0; padding-right:8px;">
-            <strong style="font-size:13.5px;">Multi-Proxy Endpoint</strong>
-            <small style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">https://api.bypass.vip/bypass?url=</small>
-          </div>
-          <button class="paste-btn" onclick="copyText('https://api.bypass.vip/bypass?url=')">Copy</button>
-        </div>
-      </div>
     </div>
 
     <!-- Card 2: HOW IT WORKS -->
@@ -722,28 +657,28 @@
       <div class="steps">
         <div class="step-item">
           <span class="step-num">1</span>
-          <span>Paste the locked link into the box.</span>
+          <span>Paste the locked Delta / Platoboost link into the box.</span>
         </div>
         <div class="step-item">
           <span class="step-num">2</span>
-          <span>Wait for the anti-detect timer check.</span>
+          <span>Tap Bypass now — zero countdown delay.</span>
         </div>
         <div class="step-item">
           <span class="step-num">3</span>
-          <span>Get the destination or key instantly.</span>
+          <span>Copy your Delta key or open the link instantly.</span>
         </div>
       </div>
     </div>
 
-    <!-- Card 3: NEED IT IN YOUR APP? -->
+    <!-- Card 3: DISCORD BOT PROMO -->
     <div class="card">
-      <div class="section-title">NEED IT IN YOUR APP?</div>
+      <div class="section-title">NEED IT IN YOUR DISCORD?</div>
       <p class="app-desc">
-        Use built-in multi-proxy resolver for bulk bypassing, zero ads and instant Platoboost key extraction.
+        Invite our Discord Bot to bypass Delta key links directly inside your server channels with instant commands.
       </p>
       <div class="btn-row">
-        <button class="btn-sec" onclick="switchTab('api')">Free API</button>
-        <button class="btn-sec" onclick="toggleTimerQuick()">Toggle Safe Timer</button>
+        <button class="btn-sec discord-solid" onclick="openDiscord()">Open Discord ↗</button>
+        <button class="btn-sec" onclick="copyText('/bypass url:')">Copy Command</button>
       </div>
     </div>
   </div>
@@ -765,11 +700,17 @@
   <div id="toast" class="toast">Copied to clipboard!</div>
 
   <script>
+    const DISCORD_URL = 'https://discord.com/oauth2/authorize?client_id=1576468863598731426&permissions=18432&integration_type=0&scope=bot+applications.commands';
+
+    function openDiscord() {
+      window.location.href = DISCORD_URL;
+    }
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2000);
+      setTimeout(() => t.classList.remove('show'), 2200);
     }
 
     function copyText(txt) {
@@ -778,25 +719,10 @@
     }
 
     function switchTab(name) {
-      ['single', 'bulk', 'api'].forEach(t => {
+      ['single', 'bulk'].forEach(t => {
         document.getElementById('tab-' + t).classList.toggle('active', t === name);
         document.getElementById('view-' + t).classList.toggle('hidden', t !== name);
       });
-    }
-
-    function syncTimerBadge() {
-      const on = document.getElementById('safeToggle').checked;
-      const badge = document.getElementById('timerBadge');
-      badge.textContent = on ? '14s Safe: ON' : '14s Safe: OFF';
-      badge.style.background = on ? '#fafafa' : '#27272a';
-      badge.style.color = on ? '#09090b' : '#a1a1aa';
-    }
-
-    function toggleTimerQuick() {
-      const cb = document.getElementById('safeToggle');
-      cb.checked = !cb.checked;
-      syncTimerBadge();
-      showToast(cb.checked ? 'Safe Timer 14s ON' : 'Safe Timer OFF (Instant)');
     }
 
     async function pasteSingle() {
@@ -874,85 +800,46 @@
       const btn = document.getElementById('singleBtn');
       const panel = document.getElementById('resultPanel');
       const status = document.getElementById('statusLine');
-      const track = document.getElementById('barTrack');
-      const fill = document.getElementById('barFill');
       const resBox = document.getElementById('resBox');
       const actions = document.getElementById('resActions');
-      const useDelay = document.getElementById('safeToggle').checked;
 
       btn.disabled = true;
       btn.textContent = 'Bypassing...';
       panel.style.display = 'block';
-      track.style.display = 'block';
-      fill.style.width = '20%';
       resBox.style.display = 'none';
       actions.style.display = 'none';
       status.style.color = '#facc15';
       status.textContent = 'Bypassing link...';
 
-      let result = '';
       try {
-        result = await resolveUrl(url);
+        const result = await resolveUrl(url);
+        const isLink = result.startsWith('http');
+        saveHistory(result);
+
+        status.style.color = '#4ade80';
+        status.textContent = isLink ? 'Destination ready!' : 'Key extracted!';
+        resBox.style.display = 'block';
+        resBox.textContent = result;
+
+        actions.style.display = 'flex';
+        if (isLink) {
+          actions.innerHTML = `
+            <button class="btn-sec" onclick="copyText('${result.replace(/'/g, "\\'")}')">Copy URL</button>
+            <button class="btn-sec primary-green" onclick="window.location.href='${result.replace(/'/g, "\\'")}'">Open Link &rarr;</button>
+          `;
+        } else {
+          copyText(result);
+          actions.innerHTML = `
+            <button class="btn-sec primary-green" onclick="copyText('${result.replace(/'/g, "\\'")}')">Copy Key</button>
+          `;
+        }
       } catch (err) {
-        track.style.display = 'none';
         status.style.color = '#f87171';
         status.textContent = 'Failed: ' + err.message;
+      } finally {
         btn.disabled = false;
         btn.innerHTML = 'Bypass now &rarr;';
-        return;
       }
-
-      const isLink = result.startsWith('http');
-
-      if (isLink && useDelay) {
-        const total = 14;
-        let left = total;
-        const iv = setInterval(() => {
-          const pct = Math.min(100, Math.round(((total - left) / total) * 100));
-          fill.style.width = pct + '%';
-          status.textContent = `Anti-detect check: ${left}s remaining...`;
-          left--;
-          if (left < 0) {
-            clearInterval(iv);
-            finishSingle(result, isLink);
-          }
-        }, 1000);
-      } else {
-        fill.style.width = '100%';
-        finishSingle(result, isLink);
-      }
-    }
-
-    function finishSingle(result, isLink) {
-      const btn = document.getElementById('singleBtn');
-      const status = document.getElementById('statusLine');
-      const track = document.getElementById('barTrack');
-      const resBox = document.getElementById('resBox');
-      const actions = document.getElementById('resActions');
-
-      setTimeout(() => track.style.display = 'none', 300);
-      saveHistory(result);
-
-      status.style.color = '#4ade80';
-      status.textContent = isLink ? 'Destination ready!' : 'Key extracted!';
-      resBox.style.display = 'block';
-      resBox.textContent = result;
-
-      actions.style.display = 'flex';
-      if (isLink) {
-        actions.innerHTML = `
-          <button class="btn-sec" onclick="copyText('${result.replace(/'/g, "\\'")}')">Copy URL</button>
-          <button class="btn-sec primary-green" onclick="window.location.href='${result.replace(/'/g, "\\'")}'">Open Link &rarr;</button>
-        `;
-      } else {
-        copyText(result);
-        actions.innerHTML = `
-          <button class="btn-sec primary-green" onclick="copyText('${result.replace(/'/g, "\\'")}')">Copy Key</button>
-        `;
-      }
-
-      btn.disabled = false;
-      btn.innerHTML = 'Bypass now &rarr;';
     }
 
     async function runBulkBypass() {
