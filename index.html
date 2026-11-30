@@ -624,7 +624,7 @@
           <span>Paste multiple URLs (1 per line)</span>
           <button class="history-btn" onclick="document.getElementById('bulkInput').value=''">Clear</button>
         </div>
-        <textarea id="bulkInput" class="bulk-area" placeholder="https://linkvertise.com/...&#10;https://loot-link.com/..."></textarea>
+        <textarea id="bulkInput" class="bulk-area" placeholder="https://loot-link.com/...&#10;https://linkvertise.com/..."></textarea>
         <button id="bulkBtn" class="cta-btn" onclick="runBulkBypass()">Bypass all links &rarr;</button>
         <div id="bulkResult" class="result-panel"></div>
       </div>
@@ -635,7 +635,7 @@
       <div class="steps">
         <div class="step-item">
           <span class="step-num">1</span>
-          <span>Paste the locked Delta / Platoboost link into the box.</span>
+          <span>Paste the locked Delta / Lootlabs link into the box.</span>
         </div>
         <div class="step-item">
           <span class="step-num">2</span>
@@ -711,49 +711,65 @@
       }
     }
 
-    function isValidResult(out) {
+    function isValidResult(out, originalUrl) {
       if (!out || typeof out !== 'string') return false;
       const s = out.trim();
-      if (s.includes(' ') || /shut\s*down|leecher|bypass\.vip\/discord|error|failed/i.test(s)) return false;
-      return s.startsWith('http://') || s.startsWith('https://') || s.length >= 12;
+      if (s === originalUrl || s.includes(' ')) return false;
+      if (/shut\s*down|leecher|bypass\.vip\/discord|not\s*supported|invalid|rate\s*limit/i.test(s)) return false;
+      return s.startsWith('http://') || s.startsWith('https://') || /^KEY_[A-Za-z0-9_-]{10,}/.test(s);
     }
 
     async function resolveUrl(targetUrl) {
       try {
         const u = new URL(targetUrl);
-        const rParam = u.searchParams.get('r');
-        if (rParam) {
-          const decoded = atob(rParam).trim();
-          if (decoded.startsWith('http')) return decoded;
+        for (const p of ['r', 'url', 'dest', 'target', 'data']) {
+          const val = u.searchParams.get(p);
+          if (val) {
+            const dec = atob(val).trim();
+            if (isValidResult(dec, targetUrl)) return dec;
+          }
         }
       } catch (e) {}
 
       const enc = encodeURIComponent(targetUrl);
       const rawApis = [
+        `https://api.bypass.city/bypass?url=${enc}`,
+        `https://adbypass.org/api/bypass?url=${enc}`,
+        `https://api.goatbypassers.xyz/api/adlinks/bypass?url=${enc}`,
+        `https://api.zen.cfd/bypass?url=${enc}`,
         `https://bypass.pm/bypass2?url=${enc}`,
-        `https://ethos-api.vercel.app/api/free/bypass?url=${enc}`,
-        `https://api.solar-x.top/free/bypass?url=${enc}`,
-        `https://dlr-api.woozym.workers.dev/api/free/bypass?url=${enc}`
+        `https://api.ace-bypass.com/api/bypass?url=${enc}`
       ];
 
       const routes = [];
       for (const api of rawApis) {
         routes.push(api);
-        routes.push(`https://corsproxy.io/?${encodeURIComponent(api)}`);
+        routes.push(`https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(api)}`);
+        routes.push(`https://api.allorigins.win/raw?url=${encodeURIComponent(api)}`);
       }
 
-      for (const endpoint of routes) {
+      const tasks = routes.map(async (endpoint) => {
+        const ctrl = new AbortController();
+        const id = setTimeout(() => ctrl.abort(), 10000);
         try {
-          const ctrl = new AbortController();
-          const id = setTimeout(() => ctrl.abort(), 10000);
           const res = await fetch(endpoint, { signal: ctrl.signal });
           clearTimeout(id);
-          const data = await res.json();
-          const out = data.result || data.destination || data.key || data.url;
-          if (isValidResult(out)) return out.trim();
-        } catch (e) { continue; }
+          const text = await res.text();
+          const data = JSON.parse(text);
+          const out = data.result || data.destination || data.key || data.url || data.bypassed;
+          if (!isValidResult(out, targetUrl)) throw new Error('Invalid');
+          return out.trim();
+        } catch (e) {
+          clearTimeout(id);
+          throw e;
+        }
+      });
+
+      try {
+        return await Promise.any(tasks);
+      } catch (e) {
+        throw new Error('Server bypass lagi penuh atau tipe link Lootlabs baru belum didukung.');
       }
-      throw new Error('Server sibuk atau tipe link belum didukung.');
     }
 
     function saveHistory(val) {
